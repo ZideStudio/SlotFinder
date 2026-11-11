@@ -15,7 +15,10 @@ export const Authentication = () => {
   const shouldDisplayOAuth = !currentHandle?.hideOAuth;
 
   return (
-    <CardPage title={currentTitle ? t(currentTitle) : ""}>
+    <CardPage
+      className="authentication-page"
+      title={currentTitle ? t(currentTitle) : ""}
+    >
       <Outlet />
       {shouldDisplayOAuth && (
         <>
