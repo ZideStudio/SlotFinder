@@ -93,7 +93,7 @@ jobs:
     timeout-minutes: 15
     services:
       postgres:
-        image: postgres:18.7-alpine
+        image: postgres:19.0-alpine
         env:
           POSTGRES_DB: slotfinder
           POSTGRES_USER: slotfinder
