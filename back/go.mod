@@ -5,6 +5,7 @@ go 1.27.0
 require (
 	github.com/dicebear/dicebear-go/v10 v10.7.0
 	github.com/dicebear/styles/v10 v10.6.0
+	github.com/dicebear/styles/v11 v11.0.0
 	github.com/gin-contrib/gzip v1.2.10
 	github.com/gin-gonic/gin v1.12.0
 	github.com/go-playground/validator/v10 v10.30.6
