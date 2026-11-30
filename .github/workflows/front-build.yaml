@@ -185,7 +185,7 @@ jobs:
         uses: ./.github/actions/setup-node
       - name: Run Chromatic
         if: steps.changes.outputs.ui == 'true'
-        uses: chromaui/action@5bcadb5104b09e360e210c54f95a7437c2d82bab # v18
+        uses: chromaui/action@0a7067e5ffc663a631b14db505d8a94b26e1bf2f # v18
         with:
           buildScriptName: "build:storybook"
           workingDir: "front"
