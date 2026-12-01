@@ -67,7 +67,7 @@
     "concurrently": "10.0.7",
     "i18next-resources-for-ts": "2.1.2",
     "jsdom": "31.0.1",
-    "monocart-coverage-reports": "3.2.1",
+    "monocart-coverage-reports": "3.3.0",
     "msw": "3.0.7",
     "orval": "8.49.0",
     "oxfmt": "0.80.0",
