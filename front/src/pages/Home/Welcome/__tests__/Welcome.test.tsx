@@ -31,7 +31,7 @@ describe("Welcome", () => {
 
   it("does render the signIn button", async () => {
     await expect(
-      screen.findByRole("button", { name: "welcome.signIn" }),
+      screen.findByRole("link", { name: "welcome.signIn" }),
     ).resolves.toBeInTheDocument();
   });
 
