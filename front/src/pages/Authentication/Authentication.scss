@@ -8,3 +8,7 @@
   border: 0;
   border-top: helpers.pxToRem(1) solid var(--color-grey-300);
 }
+
+.authentication-content {
+  min-width: helpers.pxToRem(305);
+}

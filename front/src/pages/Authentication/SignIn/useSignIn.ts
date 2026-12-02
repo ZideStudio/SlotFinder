@@ -3,32 +3,42 @@ import { useAuthenticationContext } from "@Front/hooks/useAuthenticationContext"
 import { type ErrorResponse } from "@Front/types/ErrorResponse";
 import { useMutation } from "@tanstack/react-query";
 import { type SignInFormType } from "./validation";
+import { useMemo } from "react";
+import { type SignInErrorCodeType } from "@Front/types/Authentication/signIn/signIn.types";
 
 type UseSignInApiReturn = {
   signIn: (userData: SignInFormType) => void;
   isLoading: boolean;
-  error: ErrorResponse | null;
+  errorCode?: SignInErrorCodeType;
 };
 
 export const useSignIn = (): UseSignInApiReturn => {
   const { checkAuthentication } = useAuthenticationContext();
 
-  const mutation = useMutation<void, ErrorResponse, SignInFormType>({
+  const mutation = useMutation<
+    void,
+    ErrorResponse<SignInErrorCodeType>,
+    SignInFormType
+  >({
     mutationKey: ["signIn"],
-    mutationFn: async ({ identifier, password }: SignInFormType) => {
-      await signInApi({
+    mutationFn: ({ identifier, password }: SignInFormType) =>
+      signInApi({
         identifier,
         password,
-      });
-    },
+      }),
     onSuccess: () => {
       checkAuthentication();
     },
   });
 
+  const errorCode = useMemo(
+    () => mutation.error?.getErrorCode(),
+    [mutation.error],
+  );
+
   return {
     signIn: mutation.mutate,
     isLoading: mutation.isPending,
-    error: mutation.error ?? null,
+    errorCode,
   };
 };
