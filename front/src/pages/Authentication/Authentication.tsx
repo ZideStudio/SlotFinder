@@ -19,14 +19,16 @@ export const Authentication = () => {
       className="authentication-page"
       title={currentTitle ? t(currentTitle) : ""}
     >
-      <Outlet />
-      {shouldDisplayOAuth && (
-        <>
-          <hr className="authentication-divider" />
-          <OAuth />
-        </>
-      )}
-      <ExistingAccount />
+      <div className="authentication-content">
+        <Outlet />
+        {shouldDisplayOAuth && (
+          <>
+            <hr className="authentication-divider" />
+            <OAuth />
+          </>
+        )}
+        <ExistingAccount />
+      </div>
     </CardPage>
   );
 };

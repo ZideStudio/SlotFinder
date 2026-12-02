@@ -12,7 +12,7 @@ import "./SignIn.scss";
 
 export const SignIn = () => {
   const { t } = useTranslation("signIn");
-  const { signIn, error } = useSignIn();
+  const { signIn, errorCode } = useSignIn();
   const methods = useForm<SignInFormType>({
     resolver: yupResolver(getSchema(t)),
   });
@@ -37,7 +37,9 @@ export const SignIn = () => {
           autoComplete="current-password"
           required
         />
-        {error && <InputErrorMessage>{t('error')}</InputErrorMessage>}
+        {errorCode && (
+          <InputErrorMessage>{t(`error.${errorCode}`)}</InputErrorMessage>
+        )}
 
         <div className="sign-in-form__actions">
           <Button type="submit">{t("submitButton")}</Button>

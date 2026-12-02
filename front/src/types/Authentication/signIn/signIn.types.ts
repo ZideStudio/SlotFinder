@@ -1,3 +1,5 @@
+import { type ErrorResponseCodeType } from "@Front/types/api.types";
+
 export type SignInRequestBodyType = {
   identifier: string;
   password: string;
@@ -17,3 +19,7 @@ export type SignInResponseType = {
     | null;
   userName: string;
 };
+
+export type SignInErrorCodeType = ErrorResponseCodeType<
+  "ERR_INVALID_IDENTIFIER_OR_PASSWORD" | "SERVER_ERROR"
+>;
