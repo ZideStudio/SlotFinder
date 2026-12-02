@@ -30,7 +30,7 @@ describe("SignUp page", () => {
     await expect.element(page.getByLabelText("Email")).toBeInTheDocument();
     await expect.element(page.getByLabelText("Password")).toBeInTheDocument();
     await expect
-      .element(page.getByLabelText("Confirm password"))
+      .element(page.getByLabelText("Confirm Password"))
       .toBeInTheDocument();
     await expect
       .element(

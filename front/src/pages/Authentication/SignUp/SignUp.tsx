@@ -8,13 +8,14 @@ import { CheckboxField } from "@Front/components/fields/CheckboxField/CheckboxFi
 import "./SignUp.scss";
 import { TextField } from "@Front/components/fields/TextField/TextField";
 import { InputErrorMessage } from "@Front/ui/atoms/Inputs/InputErrorMessage/InputErrorMessage";
-import { getSchema } from "./validation";
+import { useSignUpSchema } from "./useSignUpSchema";
 
 export const SignUp = () => {
   const { signUp, isLoading, errorCode } = useSignUp();
   const { t } = useTranslation("signUp");
+  const getSignUpSchema = useSignUpSchema();
   const methods = useForm<SignUpFormType>({
-    resolver: yupResolver(getSchema(t)),
+    resolver: yupResolver(getSignUpSchema),
   });
 
   return (
