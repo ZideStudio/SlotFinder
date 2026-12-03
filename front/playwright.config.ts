@@ -1,6 +1,7 @@
 import { defineConfig } from "@playwright/test";
 import { defineBddConfig } from "playwright-bdd";
 
+const baseURL = "http://127.0.0.1:3004";
 const API_URL = "/mocked-api";
 // Read by the step files; workers re-evaluate this config.
 process.env.FRONT_BACKEND_URL = API_URL;
@@ -15,20 +16,21 @@ export default defineConfig({
   testDir,
   outputDir: "tests/.artifacts/results",
   reporter: [["html", { outputFolder: "tests/.artifacts/report" }]],
-  fullyParallel: !process.env.CI,
+  fullyParallel: true,
   use: {
-    baseURL: "http://127.0.0.1:3004",
-    trace: "on-first-retry",
+    baseURL,
+    timezoneId: "Europe/Paris",
+    trace: "retain-on-failure",
     screenshot: "only-on-failure",
-    video: "retain-on-failure",
     headless: true,
   },
-  webServer: process.env.PLAYWRIGHT_EXTERNAL_SERVER
-    ? undefined
-    : {
-        command: "npm run test:playwright:server",
-        url: "http://127.0.0.1:3004",
-        reuseExistingServer: false,
-        timeout: 180_000,
-      },
+  webServer: {
+    command:
+      "npm run build && npm run preview -- --host 0.0.0.0 --port 3004 --strict-port",
+    env: { FRONT_MOCK_ENABLE: "false", FRONT_BACKEND_URL: "/mocked-api" },
+    url: baseURL,
+    stdout: "pipe",
+    reuseExistingServer: !process.env.CI,
+    timeout: 180_000,
+  },
 });
