@@ -15,7 +15,7 @@ export default defineConfig({
   testDir,
   outputDir: "tests/.artifacts/results",
   reporter: [["html", { outputFolder: "tests/.artifacts/report" }]],
-  fullyParallel: false,
+  fullyParallel: !process.env.CI,
   use: {
     baseURL: "http://127.0.0.1:3004",
     trace: "on-first-retry",
@@ -23,14 +23,12 @@ export default defineConfig({
     video: "retain-on-failure",
     headless: true,
   },
-  webServer: {
-    command: "npm run start -- --host 0.0.0.0 --port 3004",
-    env: {
-      FRONT_MOCK_ENABLE: "false",
-      FRONT_BACKEND_URL: API_URL,
-    },
-    url: "http://127.0.0.1:3004",
-    reuseExistingServer: !process.env.CI,
-    timeout: 180_000,
-  },
+  webServer: process.env.PLAYWRIGHT_EXTERNAL_SERVER
+    ? undefined
+    : {
+        command: "npm run test:playwright:server",
+        url: "http://127.0.0.1:3004",
+        reuseExistingServer: false,
+        timeout: 180_000,
+      },
 });

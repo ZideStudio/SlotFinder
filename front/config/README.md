@@ -79,7 +79,7 @@ End-to-end tests live in `tests/` (see [tests/README.md](../tests/README.md)) an
 
 - **Network fixture**: `tests/common/fixtures.ts` defines an auto `network` fixture based on `@msw/playwright`. It uses `defaultHandlers` (signed in); steps override them with `network.use(...)`.
 - **Unmocked requests**: API requests without a handler are aborted and make the scenario fail with their URLs. Other requests (HMR, assets) pass through.
-- **Own variables**: `API_URL` is defined only in `playwright.config.ts`. It is passed to the dev server as `FRONT_BACKEND_URL` and exposed to the steps through `process.env`. `FRONT_MOCK_ENABLE` is `"false"` because MSW is provided by the fixture, not by the application's service worker.
+- **Own variables**: `API_URL` is defined in `playwright.config.ts` and exposed to the steps through `process.env`. The shared Playwright server command sets the matching `FRONT_BACKEND_URL` and `FRONT_MOCK_ENABLE=false` for the production build. MSW is provided by the fixture, not by the application's service worker.
 
 ## <span id="learn-more">Learn More</span>
 
