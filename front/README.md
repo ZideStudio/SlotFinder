@@ -54,7 +54,7 @@ The application runs on port 3003 with `env-mode` set to `mock`, allowing you to
 
 `FRONT_*` variables are read with `import.meta.env` and fixed at build time. They come from the `.env.*` file matching the mode.
 
-For Playwright tests, `playwright.config.js` sets `FRONT_MOCK_ENABLE` and `FRONT_BACKEND_URL` on the dev server process, which takes precedence over `.env.development`.
+For Playwright tests, the shared server command sets `FRONT_MOCK_ENABLE` and `FRONT_BACKEND_URL` while building the production bundle served by the preview server.
 
 ### `npm test`
 
@@ -353,11 +353,9 @@ The current `playwright-bdd` CLI does not expose a built-in `--watch` flag. The 
 npm run test:playwright:ui
 ```
 
-This script watches `tests/features/**/*.{feature,steps.*}` and `tests/common/**`, reruns `bddgen` when those files change, and opens Playwright's UI runner on `http://127.0.0.1:9323`. See [tests/README.md](./tests/README.md) for the test organization.
+This script watches TypeScript and feature files under `tests/features/`, `tests/common/`, and `src/`, reruns `bddgen` when they change, and opens Playwright's UI runner on `http://127.0.0.1:9323`. It builds the application once and supervises the preview server on port 3004 alongside the UI and watcher. Wait for the preview server to start before running tests in the UI. The command stops if port 3004 is occupied and shuts down the preview server when terminated. See [tests/README.md](./tests/README.md) for the test organization.
 
-`npm run test:playwright:watch` is kept as an alias for the same behavior.
-
-In CI (`CI=true` / GitHub Actions), the script automatically falls back to a one-shot run: it regenerates the BDD files and executes `playwright test` without launching the interactive UI or staying in watch mode.
+In CI, `npm test` runs the one-shot Playwright test command; the interactive UI watcher is intended for local development.
 
 ## ⚠️ Caution with Environment Variables
 
