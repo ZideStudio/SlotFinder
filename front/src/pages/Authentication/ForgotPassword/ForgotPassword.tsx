@@ -4,7 +4,7 @@ import { FormProvider, useForm } from "react-hook-form";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import "./ForgotPassword.scss";
-import { getSchema } from "./validation";
+import { useForgotPasswordSchema } from "./useForgotPasswordSchema";
 import { TextField } from "@Front/components/fields/TextField/TextField";
 import { useForgotPassword } from "./useForgotPassword";
 import { useToastService } from "@Front/ui/utils/toast/hooks/useToastService";
@@ -19,8 +19,9 @@ export const ForgotPassword = () => {
     useForgotPassword();
   const { t } = useTranslation("forgotPassword");
   const toastService = useToastService();
+  const getForgotPasswordSchema = useForgotPasswordSchema();
   const methods = useForm<ForgotPasswordFormType>({
-    resolver: yupResolver(getSchema(t)),
+    resolver: yupResolver(getForgotPasswordSchema),
   });
 
   useEffect(() => {
