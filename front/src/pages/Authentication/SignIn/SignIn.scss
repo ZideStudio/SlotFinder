@@ -1,0 +1,17 @@
+@use "../../../utils/sass/mixins/helpers";
+
+.sign-in-form {
+  display: flex;
+  flex-direction: column;
+  gap: helpers.pxToRem(16);
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: helpers.pxToRem(11);
+  }
+
+  &__forgot {
+    text-decoration: underline;
+  }
+}
