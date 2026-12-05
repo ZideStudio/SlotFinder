@@ -160,7 +160,7 @@
     },
     "9323": {
       "label": "Playwright BDD UI",
-      "onAutoForward": "notify"
+      "onAutoForward": "openBrowser"
     }
   }
 }
