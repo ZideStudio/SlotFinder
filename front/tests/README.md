@@ -43,7 +43,7 @@ tests/
 
 ```bash
 npm run test:playwright     # Generate and run all scenarios
-npm run test:playwright:ui  # Playwright UI with BDD regeneration on file changes
+npm run test:playwright:ui  # Playwright UI with BDD regeneration and production rebuilds
 ```
 
 ## <span id="artifacts">Artifacts</span>

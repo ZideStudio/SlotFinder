@@ -353,7 +353,7 @@ The current `playwright-bdd` CLI does not expose a built-in `--watch` flag. The 
 npm run test:playwright:ui
 ```
 
-This script watches TypeScript and feature files under `tests/features/`, `tests/common/`, and `src/`, reruns `bddgen` when they change, and opens Playwright's UI runner on `http://127.0.0.1:9323`. It builds the application once and supervises the preview server on port 3004 alongside the UI and watcher. Wait for the preview server to start before running tests in the UI. The command stops if port 3004 is occupied and shuts down the preview server when terminated. See [tests/README.md](./tests/README.md) for the test organization.
+This script watches TypeScript and feature files under `tests/features/`, `tests/common/`, and `src/`, reruns `bddgen` when they change, and opens Playwright's UI runner on `http://127.0.0.1:9323`. When Playwright starts its server, changes under `src/` trigger a production rebuild and restart the preview server on port 3004. Wait for the preview server to restart before rerunning tests. Tests are not automatically rerun unless Playwright's own watch mode is enabled. The command stops if port 3004 is occupied. See [tests/README.md](./tests/README.md) for the test organization.
 
 In CI, `npm test` runs the one-shot Playwright test command; the interactive UI watcher is intended for local development.
 
