@@ -12,7 +12,7 @@ describe("SignUp validation schema", () => {
   it("should accept valid sign-up data", async () => {
     const { result } = renderHook(() => useSignUpSchema());
 
-    await expect(result.current.validate(validSignUp)).resolves.toEqual(
+    await expect(result.current.validate(validSignUp)).resolves.toStrictEqual(
       validSignUp,
     );
   });
