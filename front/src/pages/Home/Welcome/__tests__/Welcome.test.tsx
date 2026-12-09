@@ -30,9 +30,11 @@ describe("Welcome", () => {
   });
 
   it("does render the signIn button", async () => {
-    await expect(
-      screen.findByRole("link", { name: "welcome.signIn" }),
-    ).resolves.toBeInTheDocument();
+    const signInLink = await screen.findByRole("link", {
+      name: "welcome.signIn",
+    });
+
+    expect(signInLink).toHaveAttribute("href", appRoutes.signIn());
   });
 
   it("does render the create an event button", async () => {

@@ -11,6 +11,6 @@
   "noAccount": "Don't have an account?",
   "error": {
     "ERR_INVALID_IDENTIFIER_OR_PASSWORD": "Invalid email or password.",
-    "SERVER_ERROR": "An unexpected error occurred during sign up. Please try again later or contact support if the issue persists."
+    "SERVER_ERROR": "An unexpected error occurred during sign in. Please try again later or contact support if the issue persists."
   }
 }

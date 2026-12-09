@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import logo from "../../../assets/svg/logo/colored_logo_no_bg.svg";
 import { Icon } from "@Front/ui/atoms/Icon/Icon";
 import { Link } from "react-router";
+import { appRoutes } from "@Front/routing/appRoutes";
 
 import "./Welcome.scss";
 
@@ -12,7 +13,11 @@ export const Welcome = () => {
 
   return (
     <section className="welcome subgrid">
-      <Button as={Link} to="/sign-in" className="welcome__sign-in-button">
+      <Button
+        as={Link}
+        to={appRoutes.signIn()}
+        className="welcome__sign-in-button"
+      >
         {t("signIn")}
       </Button>
 
