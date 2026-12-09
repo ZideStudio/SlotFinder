@@ -48,7 +48,13 @@ You will also see lint errors in the console.
 Launches the application in development mode with mock service workers enabled.
 Open [http://localhost:3003](http://localhost:3003) to view it in your browser.
 
-The application runs on port 3003 with `env-mode` set to `mock`, allowing you to test with mocked API responses.
+The application runs on port 3003 with `env-mode` set to `mock`, allowing you to test with mocked API responses. It starts signed in, because the default mock handlers are authenticated.
+
+### Environment variables
+
+`FRONT_*` variables are read with `import.meta.env` and fixed at build time. They come from the `.env.*` file matching the mode.
+
+For Playwright tests, the shared server command sets `FRONT_MOCK_ENABLE` and `FRONT_BACKEND_URL` while building the production bundle served by the preview server.
 
 ### `npm test`
 
@@ -338,6 +344,18 @@ export const ComponentName = () => {
 ### ❗ Naming Conventions
 
 ==> Component names, file names, and folder names should follow the **PascalCase** convention.
+
+## 🧪 Playwright BDD UI + watch mode
+
+The current `playwright-bdd` CLI does not expose a built-in `--watch` flag. The supported workflow is to run a small watch process that regenerates the BDD files while the Playwright UI stays open.
+
+```bash
+npm run test:playwright:ui
+```
+
+This script watches TypeScript and feature files under `tests/features/`, `tests/common/`, and `src/`, reruns `bddgen` when they change, and opens Playwright's UI runner on `http://127.0.0.1:9323`. When Playwright starts its server, changes under `src/` trigger a production rebuild and restart the preview server on port 3004. Wait for the preview server to restart before rerunning tests. Tests are not automatically rerun unless Playwright's own watch mode is enabled. The command stops if port 3004 is occupied. See [tests/README.md](./tests/README.md) for the test organization.
+
+In CI, `npm test` runs the one-shot Playwright test command; the interactive UI watcher is intended for local development.
 
 ## ⚠️ Caution with Environment Variables
 
