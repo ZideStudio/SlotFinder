@@ -8,10 +8,6 @@
   &__actions {
     display: flex;
     flex-direction: column;
-    gap: helpers.pxToRem(11);
-  }
-
-  &__forgot {
-    text-decoration: underline;
+    gap: helpers.pxToRem(12);
   }
 }

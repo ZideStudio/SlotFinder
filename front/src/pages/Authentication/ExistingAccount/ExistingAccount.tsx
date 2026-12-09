@@ -6,32 +6,30 @@ import "./ExistingAccount.scss";
 
 type ExistingAccountProps = Record<string, never>;
 
-const LOGIN_PATH = "/login";
-
 export const ExistingAccount = (_props: ExistingAccountProps = {}) => {
   const { pathname } = useLocation();
-  // TODO: Select the "signUp" or "signIn" translation namespace based on the current page once sign-in is implemented.
-  const { t } = useTranslation("signUp");
+  const { t: translateSignUp } = useTranslation("signUp");
+  const { t: translateSignIn } = useTranslation("signIn");
   const isSignUpPage = pathname === appRoutes.signUp();
-  // TODO: Use appRoutes.login() when login route is added to appRoutes
-  const isLoginPage = pathname === LOGIN_PATH;
+  const isSignInPage = pathname === appRoutes.signIn();
 
-  if (!isSignUpPage && !isLoginPage) {
+  if (!isSignUpPage && !isSignInPage) {
     return null;
   }
 
-  //TODO: Use noAccount and signUpLink translations on i18n login.json
-  // const prompt = isSignUpPage ? "existingAccount" : "noAccount";
-  // const linkLabel = isSignUpPage ? "login" : "signUpLink";
-  const prompt = "existingAccount";
-  const linkLabel = "login";
-  const href = isSignUpPage ? LOGIN_PATH : appRoutes.signUp();
+  const prompt = isSignUpPage
+    ? translateSignUp("existingAccount")
+    : translateSignIn("noAccount");
+  const linkLabel = isSignUpPage
+    ? translateSignUp("login")
+    : translateSignIn("signUp");
+  const href = isSignUpPage ? appRoutes.signIn() : appRoutes.signUp();
 
   return (
     <p className="authentication-account-prompt">
-      {t(prompt)}{" "}
+      {prompt}{" "}
       <Link as="a" className="authentication-account-prompt__link" href={href}>
-        {t(linkLabel)}
+        {linkLabel}
       </Link>
     </p>
   );

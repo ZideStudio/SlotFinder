@@ -1,10 +1,13 @@
 import { signInApi } from "@Front/api/authentication/signInApi";
+import {
+  type SignInErrorCodeType,
+  type SignInRequestBodyType,
+} from "@Front/types/Authentication/signIn/signIn.types";
 import { useAuthenticationContext } from "@Front/hooks/useAuthenticationContext";
 import { type ErrorResponse } from "@Front/types/ErrorResponse";
 import { useMutation } from "@tanstack/react-query";
 import { type SignInFormType } from "./validation";
 import { useMemo } from "react";
-import { type SignInErrorCodeType } from "@Front/types/Authentication/signIn/signIn.types";
 
 type UseSignInApiReturn = {
   signIn: (userData: SignInFormType) => void;
@@ -21,11 +24,7 @@ export const useSignIn = (): UseSignInApiReturn => {
     SignInFormType
   >({
     mutationKey: ["signIn"],
-    mutationFn: ({ identifier, password }: SignInFormType) =>
-      signInApi({
-        identifier,
-        password,
-      }),
+    mutationFn: (userData: SignInRequestBodyType) => signInApi(userData),
     onSuccess: () => {
       checkAuthentication();
     },
