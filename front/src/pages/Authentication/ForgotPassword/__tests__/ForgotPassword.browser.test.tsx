@@ -54,7 +54,7 @@ describe("ForgotPassword", () => {
     );
 
     const invalidEmailError = await screen.findByText(
-      "Enter a valid email address",
+      "Invalid email address",
     );
     expect(invalidEmailError).toBeVisible();
     expect(emailInput).toHaveAttribute("aria-invalid", "true");
