@@ -1,5 +1,4 @@
 import type { TFunction } from "i18next";
-import { describe, expect, it } from "vitest";
 import { getSchema } from "../validation";
 
 const translate = ((key) => String(key)) as TFunction<"signUp">;
@@ -13,7 +12,9 @@ const validSignUp = {
 
 describe("SignUp validation schema", () => {
   it("should accept valid sign-up data", async () => {
-    await expect(schema.validate(validSignUp)).resolves.toEqual(validSignUp);
+    await expect(schema.validate(validSignUp)).resolves.toStrictEqual(
+      validSignUp,
+    );
   });
 
   describe("email", () => {
