@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	dicebear "github.com/dicebear/dicebear-go/v10"
-	"github.com/dicebear/styles/v10"
+	dicebear "github.com/dicebear/dicebear-go/v11"
+	"github.com/dicebear/styles/v11"
 	"github.com/google/uuid"
 	"github.com/rs/zerolog/log"
 )
@@ -31,7 +31,7 @@ func NewAvatarService(service *AvatarService) *AvatarService {
 	}
 }
 
-const dicebearFallbackBaseURL = "https://api.dicebear.com/10.x/glyphs/svg"
+const dicebearFallbackBaseURL = "https://api.dicebear.com/11.x/glyphs/svg"
 const defaultAvatarSize = 256
 
 var glyphsStyle = mustLoadGlyphsStyle()

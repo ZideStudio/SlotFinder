@@ -83,7 +83,7 @@ func TestFallbackAvatarURL_MatchesGlyphsStyleParams(t *testing.T) {
 
 	parsed, err := url.Parse(got)
 	require.NoError(t, err)
-	assert.Equal(t, "https://api.dicebear.com/10.x/glyphs/svg", parsed.Scheme+"://"+parsed.Host+parsed.Path)
+	assert.Equal(t, "https://api.dicebear.com/11.x/glyphs/svg", parsed.Scheme+"://"+parsed.Host+parsed.Path)
 
 	query := parsed.Query()
 	assert.Equal(t, "someuser", query.Get("seed"))
