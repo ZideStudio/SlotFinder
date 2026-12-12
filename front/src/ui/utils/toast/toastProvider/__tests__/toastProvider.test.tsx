@@ -23,6 +23,7 @@ describe("ToastProvider", () => {
     );
 
     const button = screen.getByRole("button", { name: "Show Toast" });
+
     expect(button).toBeInTheDocument();
 
     await userEvent.click(button);
@@ -31,7 +32,7 @@ describe("ToastProvider", () => {
     expect(toastMessage).toBeInTheDocument();
   });
 
-  it("should remove toast after duration", async () => {
+  it("should remove toast after duration", () => {
     vi.useFakeTimers();
 
     render(
@@ -44,8 +45,8 @@ describe("ToastProvider", () => {
 
     expect(screen.getByText("Test Toast")).toBeInTheDocument();
 
-    await act(async () => {
-      await vi.runAllTimersAsync();
+    act(() => {
+      vi.advanceTimersByTime(3000);
     });
 
     expect(screen.queryByText("Test Toast")).not.toBeInTheDocument();
@@ -61,12 +62,14 @@ describe("ToastProvider", () => {
     const button = getByText("Show Toast");
     await userEvent.click(button);
     const toastMessage = await screen.findByText("Test Toast");
+
     expect(toastMessage).toBeInTheDocument();
 
     const closeButton = screen.getByRole("button", {
       name: "Fermer la notification",
     });
     await userEvent.click(closeButton);
+
     expect(queryByText("Test Toast")).not.toBeInTheDocument();
   });
 });
