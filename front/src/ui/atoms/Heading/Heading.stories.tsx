@@ -10,10 +10,8 @@ const meta = {
   },
   argTypes: {
     level: {
-      control: {
-        type: "select",
-        options: [1, 2, 3],
-      },
+      control: { type: "select" },
+      options: [1, 2, 3],
     },
   },
 } satisfies Meta<typeof Heading>;
