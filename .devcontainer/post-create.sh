@@ -19,6 +19,22 @@ success() {
 
 info "Starting post-create script..."
 
+JWT_DIR="/workspace/back/config/jwt"
+if [ -f "$JWT_DIR/private.pem" ] && [ -f "$JWT_DIR/public.pem" ]; then
+  info "JWT RSA keys are already present."
+else
+  info "Generating JWT RSA keys..."
+  if (
+    mkdir -p "$JWT_DIR" &&
+      { [ -f "$JWT_DIR/private.pem" ] || openssl genrsa -out "$JWT_DIR/private.pem" 4096; } &&
+      openssl rsa -in "$JWT_DIR/private.pem" -pubout -out "$JWT_DIR/public.pem"
+  ); then
+    success "JWT RSA keys generated."
+  else
+    warn "Failed to generate JWT RSA keys."
+  fi
+fi
+
 if command -v go >/dev/null 2>&1; then
   info "Installing Go developer tools..."
   if (
