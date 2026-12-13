@@ -45,7 +45,7 @@
     "yup": "1.7.1"
   },
   "devDependencies": {
-    "@pplancq/stylelint-config": "6.1.8",
+    "@pplancq/stylelint-config": "7.0.0",
     "@rsbuild/core": "2.3.8",
     "@rsbuild/plugin-react": "2.1.1",
     "@rsbuild/plugin-sass": "2.1.0",
@@ -75,7 +75,7 @@
     "remark-gfm": "4.0.1",
     "storybook": "11.0.3",
     "storybook-react-rsbuild": "4.0.1",
-    "stylelint": "17.16.0",
+    "stylelint": "18.2.0",
     "stylelint-scss": "7.5.0",
     "tsc-files": "1.1.4",
     "typescript": "7.0.2",
