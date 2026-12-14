@@ -63,10 +63,10 @@ describe("useUserSchema", () => {
       const { avatarSchema } = getSchemas();
 
       await expect(avatarSchema.validate(undefined)).rejects.toThrow(
-        "avatarRequired",
+        "requiredAvatar",
       );
       await expect(avatarSchema.validate(createFileList())).rejects.toThrow(
-        "avatarRequired",
+        "requiredAvatar",
       );
     });
 
@@ -134,8 +134,8 @@ describe("useUserSchema", () => {
     it("should reject a missing or invalid color", async () => {
       const { colorSchema } = getSchemas();
 
-      await expect(colorSchema.validate("")).rejects.toThrow("colorRequired");
-      await expect(colorSchema.validate("red")).rejects.toThrow("colorInvalid");
+      await expect(colorSchema.validate("")).rejects.toThrow("requiredColor");
+      await expect(colorSchema.validate("red")).rejects.toThrow("invalidColor");
     });
   });
 

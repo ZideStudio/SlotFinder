@@ -26,8 +26,8 @@ export const useUserSchema = () => {
     });
 
   const avatarSchema = mixed<FileList>()
-    .required(translate("avatarRequired"))
-    .test("fileList", translate("avatarRequired"), (value) => {
+    .required(translate("requiredAvatar"))
+    .test("fileList", translate("requiredAvatar"), (value) => {
       if (!value || !(value instanceof FileList) || value.length === 0) {
         return false;
       }
@@ -60,8 +60,8 @@ export const useUserSchema = () => {
       translate("maxLengthUsername", { max: USERNAME_MAX_LENGTH }),
     );
   const colorSchema = string()
-    .required(translate("colorRequired"))
-    .matches(COLOR_REGEX, translate("colorInvalid"));
+    .required(translate("requiredColor"))
+    .matches(COLOR_REGEX, translate("invalidColor"));
   const termsAcceptedSchema = boolean()
     .oneOf([true], translate("termsAcceptedError"))
     .required(translate("termsAcceptedError"));

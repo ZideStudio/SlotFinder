@@ -1,8 +1,6 @@
 import { renderHook } from "@testing-library/react";
 import { useSignUpSchema } from "../useSignUpSchema";
 
-const translate = ((key) => String(key)) as TFunction<"signUp">;
-const schema = getSchema(translate);
 const validSignUp = {
   email: "user@example.com",
   password: "Password1!",
