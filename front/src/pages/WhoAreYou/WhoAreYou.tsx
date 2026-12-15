@@ -10,15 +10,16 @@ import { useTranslation } from "react-i18next";
 import { AVATAR_FILE_TYPES } from "./constants";
 import type { WhoAreYouFormData } from "./types";
 import { useWhoAreYou } from "./useWhoAreYou";
-import { getSchema } from "./validation";
+import { useWhoAreYouSchema } from "./useWhoAreYouSchema";
 
 import { InputErrorMessage } from "@Front/ui/atoms/Inputs/InputErrorMessage/InputErrorMessage";
 import "./WhoAreYou.scss";
 
 export const WhoAreYou = () => {
   const { t } = useTranslation("whoAreYou");
+  const getWhoAreYouSchema = useWhoAreYouSchema();
   const methods = useForm<WhoAreYouFormData>({
-    resolver: yupResolver(getSchema(t)),
+    resolver: yupResolver(getWhoAreYouSchema),
   });
   const {
     handleSubmit,

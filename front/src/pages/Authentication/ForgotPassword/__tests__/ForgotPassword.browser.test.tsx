@@ -53,9 +53,7 @@ describe("ForgotPassword", () => {
       screen.getByRole("button", { name: "Send reset link" }),
     );
 
-    const invalidEmailError = await screen.findByText(
-      "Enter a valid email address",
-    );
+    const invalidEmailError = await screen.findByText("Invalid email address");
     expect(invalidEmailError).toBeVisible();
     expect(emailInput).toHaveAttribute("aria-invalid", "true");
     expect(emailInput).toHaveAttribute(

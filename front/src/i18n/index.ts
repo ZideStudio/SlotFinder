@@ -9,6 +9,7 @@ import enLoader from "./locales/en/loader.json";
 import enSignUp from "./locales/en/signUp.json";
 import enWelcome from "./locales/en/welcome.json";
 import enWhoAreYou from "./locales/en/whoAreYou.json";
+import enUserValidation from "./locales/en/userValidation.json";
 
 // oxlint-disable-next-line vitest/require-hook, react-hooks/rules-of-hooks
 use(initReactI18next).init({
@@ -23,6 +24,7 @@ use(initReactI18next).init({
       duration: enDuration,
       whoAreYou: enWhoAreYou,
       loader: enLoader,
+      userValidation: enUserValidation,
     },
   },
   lng: "en",
