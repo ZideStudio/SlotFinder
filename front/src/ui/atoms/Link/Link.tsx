@@ -7,13 +7,13 @@ type LinkProps<Type extends ElementType = "a"> = {
   openInNewTab?: boolean;
 } & ComponentPropsWithoutRef<Type>;
 
-export const Link = ({
+export const Link = <Type extends ElementType = "a">({
   as,
   className,
   openInNewTab = false,
   children,
   ...props
-}: LinkProps) => {
+}: LinkProps<Type>) => {
   const parentClassName = getClassName({
     defaultClassName: "ds-link",
     className,

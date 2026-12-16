@@ -1,13 +1,14 @@
-import { FormProvider, useForm } from "react-hook-form";
-import { useSignIn } from "./useSignIn";
-import { yupResolver } from "@hookform/resolvers/yup";
-import { useTranslation } from "react-i18next";
-import { getSchema, type SignInFormType } from "./validation";
-import { Button } from "@Front/ui/molecules/Button/Button";
 import { TextField } from "@Front/components/fields/TextField/TextField";
+import { appRoutes } from "@Front/routing/appRoutes";
 import { InputErrorMessage } from "@Front/ui/atoms/Inputs/InputErrorMessage/InputErrorMessage";
 import { Link } from "@Front/ui/atoms/Link/Link";
-import { appRoutes } from "@Front/routing/appRoutes";
+import { Button } from "@Front/ui/molecules/Button/Button";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { FormProvider, useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+import { Link as RouterLink } from "react-router";
+import { useSignIn } from "./useSignIn";
+import { getSchema, type SignInFormType } from "./validation";
 
 import "./SignIn.scss";
 
@@ -44,7 +45,9 @@ export const SignIn = () => {
 
         <div className="sign-in-form__actions">
           <Button type="submit">{t("submitButton")}</Button>
-          <Link href={appRoutes.forgotPassword()}>{t("forgotPassword")}</Link>
+          <Link as={RouterLink} to={appRoutes.forgotPassword()}>
+            {t("forgotPassword")}
+          </Link>
         </div>
       </form>
     </FormProvider>

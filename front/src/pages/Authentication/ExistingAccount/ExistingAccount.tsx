@@ -1,7 +1,8 @@
-import { useTranslation } from "react-i18next";
-import { useLocation } from "react-router";
 import { appRoutes } from "@Front/routing/appRoutes";
 import { Link } from "@Front/ui/atoms/Link/Link";
+import { useTranslation } from "react-i18next";
+import { Link as RouterLink, useLocation } from "react-router";
+
 import "./ExistingAccount.scss";
 
 type ExistingAccountProps = Record<string, never>;
@@ -27,8 +28,12 @@ export const ExistingAccount = (_props: ExistingAccountProps = {}) => {
 
   return (
     <p className="authentication-account-prompt">
-      {prompt}{" "}
-      <Link as="a" className="authentication-account-prompt__link" href={href}>
+      {prompt}
+      <Link
+        as={RouterLink}
+        className="authentication-account-prompt__link"
+        to={href}
+      >
         {linkLabel}
       </Link>
     </p>
