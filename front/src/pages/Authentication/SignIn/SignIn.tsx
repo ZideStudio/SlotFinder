@@ -1,6 +1,5 @@
 import { FormProvider, useForm } from "react-hook-form";
 import { useSignIn } from "./useSignIn";
-import { Link as RouterLink } from "react-router";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useTranslation } from "react-i18next";
 import { getSchema, type SignInFormType } from "./validation";
@@ -45,9 +44,7 @@ export const SignIn = () => {
 
         <div className="sign-in-form__actions">
           <Button type="submit">{t("submitButton")}</Button>
-          <Link as={RouterLink} to={appRoutes.forgotPassword()}>
-            {t("forgotPassword")}
-          </Link>
+          <Link href={appRoutes.forgotPassword()}>{t("forgotPassword")}</Link>
         </div>
       </form>
     </FormProvider>
