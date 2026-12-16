@@ -14,7 +14,7 @@ describe("SignUp validation schema", () => {
   it("should accept valid sign-up data", async () => {
     const { result } = renderHook(() => useSignUpSchema());
 
-    await expect(result.current.parseAsync(validSignUp)).resolves.toEqual(
+    await expect(result.current.parseAsync(validSignUp)).resolves.toStrictEqual(
       validSignUp,
     );
   });
@@ -26,15 +26,12 @@ describe("SignUp validation schema", () => {
       confirmPassword: "Different1!",
     });
 
-    expect(validation.success).toBe(false);
-    if (!validation.success) {
-      expect(validation.error.issues).toContainEqual(
-        expect.objectContaining({
-          path: ["confirmPassword"],
-          message: "userValidation.passwordsDoNotMatch",
-        }),
-      );
-    }
+    expect(validation.error?.issues).toContainEqual(
+      expect.objectContaining({
+        path: ["confirmPassword"],
+        message: "userValidation.passwordsDoNotMatch",
+      }),
+    );
   });
 
   it("should prioritize the required confirmation message when it is empty", () => {
@@ -44,15 +41,12 @@ describe("SignUp validation schema", () => {
       confirmPassword: "",
     });
 
-    expect(validation.success).toBe(false);
-    if (!validation.success) {
-      expect(validation.error.issues[0]).toEqual(
-        expect.objectContaining({
-          path: ["confirmPassword"],
-          message: "userValidation.requiredConfirmPassword",
-        }),
-      );
-    }
+    expect(validation.error?.issues[0]).toStrictEqual(
+      expect.objectContaining({
+        path: ["confirmPassword"],
+        message: "userValidation.requiredConfirmPassword",
+      }),
+    );
   });
 
   it("should expose required field messages through the form resolver", async () => {
