@@ -183,10 +183,6 @@ jobs:
       - name: Setup Node
         if: steps.changes.outputs.ui == 'true'
         uses: ./.github/actions/setup-node
-      - name: Install package
-        if: steps.changes.outputs.ui == 'true'
-        working-directory: ${{ env.FRONT_FOLDER }}
-        run: npm ci
       - name: Run Chromatic
         if: steps.changes.outputs.ui == 'true'
         uses: chromaui/action@eebcb78905f6b78acdca530daa021bce5502cb90 # v18
