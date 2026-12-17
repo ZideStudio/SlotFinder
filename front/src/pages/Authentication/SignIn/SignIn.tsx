@@ -3,7 +3,7 @@ import { appRoutes } from "@Front/routing/appRoutes";
 import { InputErrorMessage } from "@Front/ui/atoms/Inputs/InputErrorMessage/InputErrorMessage";
 import { Link } from "@Front/ui/atoms/Link/Link";
 import { Button } from "@Front/ui/molecules/Button/Button";
-import { yupResolver } from "@hookform/resolvers/yup";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { FormProvider, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Link as RouterLink } from "react-router";
@@ -16,7 +16,7 @@ export const SignIn = () => {
   const { t } = useTranslation("signIn");
   const { signIn, errorCode } = useSignIn();
   const methods = useForm<SignInFormType>({
-    resolver: yupResolver(getSchema(t)),
+    resolver: zodResolver(getSchema(t)),
   });
 
   return (

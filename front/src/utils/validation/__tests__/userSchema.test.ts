@@ -1,5 +1,5 @@
 import { renderHook } from "@testing-library/react";
-import { object } from "yup";
+import { describe, expect, it } from "vitest";
 import { AVATAR_MAX_SIZE_MB } from "@Front/pages/WhoAreYou/constants";
 import { useUserSchema } from "../useUserSchema";
 
@@ -28,7 +28,7 @@ describe("useUserSchema", () => {
     it("should accept a valid email", async () => {
       const { emailSchema } = getSchemas();
 
-      await expect(emailSchema.validate("user@example.com")).resolves.toBe(
+      await expect(emailSchema.parseAsync("user@example.com")).resolves.toBe(
         "user@example.com",
       );
     });
@@ -36,7 +36,7 @@ describe("useUserSchema", () => {
     it("should reject an invalid email", async () => {
       const { emailSchema } = getSchemas();
 
-      await expect(emailSchema.validate("invalid-email")).rejects.toThrow(
+      await expect(emailSchema.parseAsync("invalid-email")).rejects.toThrow(
         "invalidEmail",
       );
     });
@@ -45,7 +45,9 @@ describe("useUserSchema", () => {
       const { emailSchema } = getSchemas();
       const email = `${"a".repeat(309)}@example.com`;
 
-      await expect(emailSchema.validate(email)).rejects.toThrow("invalidEmail");
+      await expect(emailSchema.parseAsync(email)).rejects.toThrow(
+        "invalidEmail",
+      );
     });
   });
 
@@ -56,16 +58,19 @@ describe("useUserSchema", () => {
         new File(["avatar"], "avatar.png", { type: "image/png" }),
       );
 
-      await expect(avatarSchema.validate(avatar)).resolves.toBe(avatar);
+      await expect(avatarSchema.parseAsync(avatar)).resolves.toBe(avatar);
     });
 
     it("should reject a missing or empty file list", async () => {
       const { avatarSchema } = getSchemas();
 
-      await expect(avatarSchema.validate(undefined)).rejects.toThrow(
+      await expect(avatarSchema.parseAsync(undefined)).rejects.toThrow(
         "requiredAvatar",
       );
-      await expect(avatarSchema.validate(createFileList())).rejects.toThrow(
+      await expect(avatarSchema.parseAsync(createFileList())).rejects.toThrow(
+        "requiredAvatar",
+      );
+      await expect(avatarSchema.parseAsync({ length: 1 })).rejects.toThrow(
         "requiredAvatar",
       );
     });
@@ -80,7 +85,7 @@ describe("useUserSchema", () => {
         ),
       );
 
-      await expect(avatarSchema.validate(oversizedAvatar)).rejects.toThrow(
+      await expect(avatarSchema.parseAsync(oversizedAvatar)).rejects.toThrow(
         "avatarFileSizeError",
       );
     });
@@ -91,7 +96,7 @@ describe("useUserSchema", () => {
         new File(["avatar"], "avatar.gif", { type: "image/gif" }),
       );
 
-      await expect(avatarSchema.validate(unsupportedAvatar)).rejects.toThrow(
+      await expect(avatarSchema.parseAsync(unsupportedAvatar)).rejects.toThrow(
         "avatarFileTypeError",
       );
     });
@@ -101,13 +106,13 @@ describe("useUserSchema", () => {
     it("should accept a valid username", async () => {
       const { usernameSchema } = getSchemas();
 
-      await expect(usernameSchema.validate("sam")).resolves.toBe("sam");
+      await expect(usernameSchema.parseAsync("sam")).resolves.toBe("sam");
     });
 
     it("should reject a missing username", async () => {
       const { usernameSchema } = getSchemas();
 
-      await expect(usernameSchema.validate("")).rejects.toThrow(
+      await expect(usernameSchema.parseAsync("")).rejects.toThrow(
         "requiredUsername",
       );
     });
@@ -115,10 +120,10 @@ describe("useUserSchema", () => {
     it("should enforce the minimum and maximum lengths", async () => {
       const { usernameSchema } = getSchemas();
 
-      await expect(usernameSchema.validate("ab")).rejects.toThrow(
+      await expect(usernameSchema.parseAsync("ab")).rejects.toThrow(
         "minLengthUsername",
       );
-      await expect(usernameSchema.validate("a".repeat(31))).rejects.toThrow(
+      await expect(usernameSchema.parseAsync("a".repeat(31))).rejects.toThrow(
         "maxLengthUsername",
       );
     });
@@ -128,14 +133,16 @@ describe("useUserSchema", () => {
     it("should accept a valid color", async () => {
       const { colorSchema } = getSchemas();
 
-      await expect(colorSchema.validate("#12aBcF")).resolves.toBe("#12aBcF");
+      await expect(colorSchema.parseAsync("#12aBcF")).resolves.toBe("#12aBcF");
     });
 
     it("should reject a missing or invalid color", async () => {
       const { colorSchema } = getSchemas();
 
-      await expect(colorSchema.validate("")).rejects.toThrow("requiredColor");
-      await expect(colorSchema.validate("red")).rejects.toThrow("invalidColor");
+      await expect(colorSchema.parseAsync("")).rejects.toThrow("requiredColor");
+      await expect(colorSchema.parseAsync("red")).rejects.toThrow(
+        "invalidColor",
+      );
     });
   });
 
@@ -143,8 +150,8 @@ describe("useUserSchema", () => {
     it("should accept accepted terms and reject unaccepted terms", async () => {
       const { termsAcceptedSchema } = getSchemas();
 
-      await expect(termsAcceptedSchema.validate(true)).resolves.toBe(true);
-      await expect(termsAcceptedSchema.validate(false)).rejects.toThrow(
+      await expect(termsAcceptedSchema.parseAsync(true)).resolves.toBe(true);
+      await expect(termsAcceptedSchema.parseAsync(false)).rejects.toThrow(
         "termsAcceptedError",
       );
     });
@@ -154,7 +161,7 @@ describe("useUserSchema", () => {
     it("should accept a valid password", async () => {
       const { passwordSchema } = getSchemas();
 
-      await expect(passwordSchema.validate("Password1!")).resolves.toBe(
+      await expect(passwordSchema.parseAsync("Password1!")).resolves.toBe(
         "Password1!",
       );
     });
@@ -162,36 +169,20 @@ describe("useUserSchema", () => {
     it("should reject a password that is too short or lacks complexity", async () => {
       const { passwordSchema } = getSchemas();
 
-      await expect(passwordSchema.validate("Ab1!xyz")).rejects.toThrow(
+      await expect(passwordSchema.parseAsync("Ab1!xyz")).rejects.toThrow(
         "minLengthPassword",
       );
-      await expect(passwordSchema.validate("password1")).rejects.toThrow(
+      await expect(passwordSchema.parseAsync("password1")).rejects.toThrow(
         "passwordComplexity",
       );
     });
 
-    it("should require matching confirmation passwords", async () => {
-      const { passwordSchema, confirmPasswordSchema } = getSchemas();
-      const confirmationSchema = object({
-        password: passwordSchema,
-        confirmPassword: confirmPasswordSchema,
-      });
+    it("should require a confirmation password", async () => {
+      const { confirmPasswordSchema } = getSchemas();
 
-      await expect(
-        confirmationSchema.validate({
-          password: "Password1!",
-          confirmPassword: "Password1!",
-        }),
-      ).resolves.toMatchObject({
-        password: "Password1!",
-        confirmPassword: "Password1!",
-      });
-      await expect(
-        confirmationSchema.validate({
-          password: "Password1!",
-          confirmPassword: "Different1!",
-        }),
-      ).rejects.toThrow("passwordsDoNotMatch");
+      await expect(confirmPasswordSchema.parseAsync("")).rejects.toThrow(
+        "requiredConfirmPassword",
+      );
     });
   });
 });

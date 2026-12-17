@@ -1,5 +1,5 @@
 import { Button } from "@Front/ui/molecules/Button/Button";
-import { yupResolver } from "@hookform/resolvers/yup";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { FormProvider, useForm } from "react-hook-form";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
@@ -21,7 +21,7 @@ export const ForgotPassword = () => {
   const toastService = useToastService();
   const getForgotPasswordSchema = useForgotPasswordSchema();
   const methods = useForm<ForgotPasswordFormType>({
-    resolver: yupResolver(getForgotPasswordSchema),
+    resolver: zodResolver(getForgotPasswordSchema),
   });
 
   useEffect(() => {

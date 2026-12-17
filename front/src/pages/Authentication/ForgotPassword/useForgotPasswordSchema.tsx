@@ -1,10 +1,10 @@
 import { useUserSchema } from "@Front/utils/validation/useUserSchema";
-import { object } from "yup";
+import { z } from "zod";
 
 export const useForgotPasswordSchema = () => {
   const { emailSchema } = useUserSchema();
 
-  return object({
+  return z.object({
     email: emailSchema,
   });
 };

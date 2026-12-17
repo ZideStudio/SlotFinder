@@ -1,10 +1,10 @@
 import { type TFunction } from "i18next";
-import { object, string, type InferType } from "yup";
+import { z } from "zod";
 
 export const getSchema = (translate: TFunction<"signIn">) =>
-  object({
-    identifier: string().required(translate("requiredIdentifier")),
-    password: string().required(translate("requiredPassword")),
+  z.object({
+    identifier: z.string().min(1, translate("requiredIdentifier")),
+    password: z.string().min(1, translate("requiredPassword")),
   });
 
-export type SignInFormType = InferType<ReturnType<typeof getSchema>>;
+export type SignInFormType = z.infer<ReturnType<typeof getSchema>>;
