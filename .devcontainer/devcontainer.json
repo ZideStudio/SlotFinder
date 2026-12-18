@@ -27,6 +27,8 @@
         "alexkrechik.cucumberautocomplete"
       ],
       "settings": {
+        "remote.autoForwardPorts": true,
+        "remote.autoForwardPortsSource": "process",
         "cucumberautocomplete.steps": [
           "front/tests/common/**/*.ts",
           "front/tests/features/**/*.steps.ts"
@@ -121,6 +123,9 @@
     }
   },
   "forwardPorts": [3002, 3003, 3004, 51204, 63315, 9323],
+  "otherPortsAttributes": {
+    "onAutoForward": "silent"
+  },
   "portsAttributes": {
     "3000": {
       "label": "Frontend (internal - use Traefik on 443)",
