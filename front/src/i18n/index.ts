@@ -11,6 +11,7 @@ import enSignUp from "./locales/en/signUp.json";
 import enUserValidation from "./locales/en/userValidation.json";
 import enWelcome from "./locales/en/welcome.json";
 import enWhoAreYou from "./locales/en/whoAreYou.json";
+import enResetPassword from "./locales/en/resetPassword.json";
 
 use(initReactI18next).init({
   resources: {
@@ -23,6 +24,7 @@ use(initReactI18next).init({
       welcome: enWelcome,
       duration: enDuration,
       whoAreYou: enWhoAreYou,
+      resetPassword: enResetPassword,
       loader: enLoader,
       signIn: enSignIn,
       userValidation: enUserValidation,
