@@ -2,40 +2,51 @@ import { signUpRoutes } from "@Front/pages/Authentication/SignUp";
 import { Button } from "@Front/ui/molecules/Button/Button";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { FormProvider, useForm } from "react-hook-form";
-import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router";
-import "./ForgotPassword.scss";
-import { getSchema } from "./validation";
+import { Link, useSearchParams } from "react-router";
+import { useResetPasswordSchema } from "./useResetPasswordSchema";
 import { TextField } from "@Front/components/fields/TextField/TextField";
 import { InputErrorMessage } from "@Front/ui/atoms/Inputs/InputErrorMessage/InputErrorMessage";
-import { useToastService } from "@Front/ui/utils/toast/hooks/useToastService";
-import { useResetPassword } from "./useResetPassword";
-
-type ResetPasswordFormType = {
-  password: string;
-  confirmPassword: string;
-  token: string;
-};
+import { ResetPasswordFormType, useResetPassword } from "./useResetPassword";
 
 export const ResetPassword = () => {
-  const { resetPassword, isLoading, errorCode } =
-    useResetPassword();
+  const [searchParams] = useSearchParams();
+  const token = searchParams.get("token") ?? "";
+
+  const { resetPassword, isLoading, errorCode } = useResetPassword();
   const { t } = useTranslation("resetPassword");
+  const getResetPasswordSchema = useResetPasswordSchema();
   const methods = useForm<ResetPasswordFormType>({
-    resolver: yupResolver(getSchema(t)),
+    resolver: yupResolver(getResetPasswordSchema),
   });
+
+  const onSubmit = (data: ResetPasswordFormType) => {
+    resetPassword({
+      password: data.password,
+      token,
+    });
+  };
 
   return (
     <section className="reset-password">
       <FormProvider {...methods}>
         <form
           noValidate
-          onSubmit={methods.handleSubmit(resetPassword)}
+          onSubmit={methods.handleSubmit(onSubmit)}
           className="reset-password__form"
         >
-          <TextField name="password" label={t("password")} type="password" required />
-          <TextField name="confirmPassword" label={t("confirmPassword")} type="password" required />
+          <TextField
+            name="password"
+            label={t("password")}
+            type="password"
+            required
+          />
+          <TextField
+            name="confirmPassword"
+            label={t("confirmPassword")}
+            type="password"
+            required
+          />
           <Button type="submit" isLoading={isLoading}>
             {t("submit")}
           </Button>
