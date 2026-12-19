@@ -40,8 +40,8 @@
   },
   "dependencies": {
     "@hookform/resolvers": "7.0.13",
-    "@material-symbols/svg-300": "0.50.0",
-    "@material-symbols/svg-400": "0.50.0",
+    "@material-symbols/svg-300": "0.51.0",
+    "@material-symbols/svg-400": "0.51.0",
     "@tanstack/react-query": "5.108.7",
     "i18next": "27.2.12",
     "react": "19.3.1",
