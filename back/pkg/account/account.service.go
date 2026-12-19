@@ -16,6 +16,7 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
+	"net/url"
 	"slices"
 	"strings"
 	"time"
@@ -347,7 +348,7 @@ func (s *AccountService) ForgotPassword(dto *ForgotPasswordDto) (err error) {
 		Subject:  subject,
 		Language: account.Language,
 		Params: map[string]string{
-			"ResetUrl":   fmt.Sprintf("%s/reset-password?token=%s", s.config.Origin, resetTokenEncrypted),
+			"ResetUrl":   fmt.Sprintf("%s/reset-password?token=%s", s.config.Origin, url.QueryEscape(resetTokenEncrypted)),
 			"ExpiryTime": expiryTime,
 		},
 	}); err != nil {
