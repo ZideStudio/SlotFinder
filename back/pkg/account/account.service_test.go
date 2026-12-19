@@ -15,7 +15,9 @@ import (
 	"app/testutils"
 	"errors"
 	"net/smtp"
+	"net/url"
 	"os"
+	"regexp"
 	"testing"
 	"time"
 
@@ -25,6 +27,8 @@ import (
 	"github.com/stretchr/testify/require"
 	"gorm.io/gorm"
 )
+
+var resetUrlTokenPattern = regexp.MustCompile(`/reset-password\?token=([^"<&\s]+)`)
 
 // NOTE: Do not call NewAccountService(nil) in tests — build the struct
 // directly. Nested NewXService(nil) calls are safe here since this wires up
@@ -553,6 +557,38 @@ func TestForgotPassword_Success(t *testing.T) {
 	var found model.Account
 	require.NoError(t, s.accountRepository.FindOneByEmail(email, &found))
 	assert.NotNil(t, found.ResetToken)
+}
+
+func TestForgotPassword_ResetUrlTokenIsURLEncoded(t *testing.T) {
+	s := newTestAccountService(t)
+
+	var sent []byte
+	s.mailService.SendMailFunc = func(addr string, a smtp.Auth, from string, to []string, msg []byte) error {
+		sent = msg
+		return nil
+	}
+
+	for range 30 {
+		email := uniqueEmail(t)
+		require.NoError(t, s.accountRepository.Create(repository.AccountCreateDto{Id: uuid.New(), Email: &email}, &model.Account{}))
+		require.NoError(t, s.ForgotPassword(&ForgotPasswordDto{Email: email}))
+
+		var found model.Account
+		require.NoError(t, s.accountRepository.FindOneByEmail(email, &found))
+		require.NotNil(t, found.ResetToken)
+
+		match := resetUrlTokenPattern.FindSubmatch(sent)
+		require.NotNil(t, match, "reset url not found in mail body")
+		rawToken := string(match[1])
+
+		token, err := url.QueryUnescape(rawToken)
+		require.NoError(t, err)
+		assert.Equal(t, url.QueryEscape(token), rawToken)
+
+		decrypted, err := encryption.Decrypt(token)
+		require.NoError(t, err)
+		assert.Equal(t, *found.ResetToken, decrypted)
+	}
 }
 
 func TestForgotPassword_SendMailFails(t *testing.T) {
