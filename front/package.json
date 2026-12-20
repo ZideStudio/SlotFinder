@@ -76,7 +76,7 @@
     "chromatic": "18.19.1",
     "concurrently": "10.1.0",
     "i18next-resources-for-ts": "2.1.2",
-    "jsdom": "31.2.0",
+    "jsdom": "31.3.0",
     "monocart-coverage-reports": "3.3.1",
     "msw": "3.0.10",
     "nodemon": "3.1.14",
