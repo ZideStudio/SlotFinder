@@ -1,4 +1,4 @@
-FROM traefik:v3.8.1
+FROM traefik:v3.8.2
 
 # Install openssl for certificate generation
 RUN apk add --no-cache openssl
