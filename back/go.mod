@@ -3,7 +3,7 @@ module app
 go 1.27.0
 
 require (
-	github.com/dicebear/dicebear-go/v11 v11.2.0
+	github.com/dicebear/dicebear-go/v11 v11.2.1
 	github.com/dicebear/styles/v11 v11.2.0
 	github.com/gin-contrib/gzip v1.2.10
 	github.com/gin-gonic/gin v1.12.0
