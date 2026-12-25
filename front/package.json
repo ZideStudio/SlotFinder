@@ -53,7 +53,7 @@
   },
   "devDependencies": {
     "@msw/playwright": "0.7.0",
-    "@playwright/test": "1.66.0",
+    "@playwright/test": "1.66.1",
     "@pplancq/stylelint-config": "7.0.0",
     "@rsbuild/core": "2.3.10",
     "@rsbuild/plugin-react": "2.1.1",
