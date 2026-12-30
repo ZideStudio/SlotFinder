@@ -86,7 +86,7 @@
     "playwright-bdd": "9.2.1",
     "remark-gfm": "4.0.1",
     "storybook": "11.0.7",
-    "storybook-react-rsbuild": "4.0.1",
+    "storybook-react-rsbuild": "4.0.2",
     "stylelint": "18.2.0",
     "stylelint-scss": "7.5.0",
     "tsc-files": "1.1.4",
