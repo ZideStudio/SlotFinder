@@ -22,8 +22,8 @@ github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc h1:U9qPSI2PIWSS1
 github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
 github.com/dicebear/dicebear-go/v11 v11.2.1 h1:K8CpsWCdb4rP96qAwz+hwAnx05e2myRIFAxS2S+lSVI=
 github.com/dicebear/dicebear-go/v11 v11.2.1/go.mod h1:2G8czcP8JzwPI8t+oCLnaqt300H+tts+Z1YtBKbqhgQ=
-github.com/dicebear/schema/v3 v3.2.1 h1:a6As8wMXfTjUMdKk7cWFubaXcs78mRV70f1YBzfEoFU=
-github.com/dicebear/schema/v3 v3.2.1/go.mod h1:5oKx540Ie1C0fORbRUTKayJdprT47rlk8U2wDe9RWc4=
+github.com/dicebear/schema/v3 v3.3.0 h1:KtZSYfpk98T5UVmtSD1oyATjitjF8Qac8h5IXwiXQcg=
+github.com/dicebear/schema/v3 v3.3.0/go.mod h1:5oKx540Ie1C0fORbRUTKayJdprT47rlk8U2wDe9RWc4=
 github.com/dicebear/styles/v11 v11.2.1 h1:/U9/2f7pjHqx8NP8Rjcd3413EjviU3bCkQfiMfnwr50=
 github.com/dicebear/styles/v11 v11.2.1/go.mod h1:MwZV0KPeEUoQGvZhONj6Pkudwgcd4BXr9w0jxU+5PCo=
 github.com/dlclark/regexp2 v1.12.0 h1:0j4c5qQmnC6XOWNjP3PIXURXN2gWx76rd3KvgdPkCz8=
